@@ -10,18 +10,28 @@ Marketplace de plugins de Claude Code del equipo Kukul.
 
 ## Instalación
 
-Desde Claude Code:
+Desde la terminal:
+
+```bash
+claude plugin marketplace add valentinKukulSoft/kukul-tools
+claude plugin install kukul-tools@kukul-tools
+```
+
+O desde una sesión de Claude Code:
 
 ```
 /plugin marketplace add valentinKukulSoft/kukul-tools
 /plugin install kukul-tools@kukul-tools
 ```
 
-Para recibir cambios nuevos:
+Para recibir cambios nuevos (reinicia Claude Code para aplicarlos):
 
+```bash
+claude plugin marketplace update kukul-tools
+claude plugin update kukul-tools@kukul-tools
 ```
-/plugin marketplace update kukul-tools
-```
+
+En sesión: `/plugin marketplace update kukul-tools`.
 
 ## Comandos
 
