@@ -1,0 +1,56 @@
+# kukul-tools
+
+Marketplace de plugins de Claude Code del equipo Kukul.
+
+## Plugins
+
+| Plugin | Qué incluye |
+|---|---|
+| `kukul-tools` | Comandos `/kukul-tools:pr-prep` y `/kukul-tools:pr-review` |
+
+## Instalación
+
+Desde Claude Code:
+
+```
+/plugin marketplace add valentinKukulSoft/kukul-tools
+/plugin install kukul-tools@kukul-tools
+```
+
+Para recibir cambios nuevos:
+
+```
+/plugin marketplace update kukul-tools
+```
+
+## Comandos
+
+Ambos comparan la rama actual contra una rama base y hacen un code-review que, además de buscar bugs, comprueba el diff contra las reglas escritas del proyecto (`CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md`, `.claude/rules/*.md` y los `.md` que estos citen).
+
+```
+/kukul-tools:pr-prep   [rama-base] [nivel]
+/kukul-tools:pr-review [rama-base] [nivel]
+```
+
+- `pr-prep`: tras la revisión, genera la descripción del PR en Markdown lista para pegar en GitHub.
+- `pr-review`: tras la revisión, lista los archivos cambiados y la función de cada cambio. No genera descripción de PR.
+
+**Parámetros** (opcionales, en cualquier orden):
+
+- `rama-base`: default `develop`. Si no se indica, se pregunta.
+- `nivel` del code-review: `low`, `medium`, `high` (default), `xhigh` o `max`. Si no se indica, se pregunta explicando las diferencias. Cuanto más alto, más cobertura y más hallazgos (algunos con menos certeza), a cambio de más tiempo y costo.
+
+El nivel `ultra` (revisión multiagente en la nube) no se puede lanzar desde estos comandos; se ejecuta a mano con `/code-review ultra`.
+
+## Estructura
+
+```
+.claude-plugin/marketplace.json
+plugins/kukul-tools/
+├── .claude-plugin/plugin.json
+└── commands/
+    ├── pr-prep.md
+    └── pr-review.md
+```
+
+Este repositorio es público: no subas secretos, rutas locales ni datos internos de proyectos.
