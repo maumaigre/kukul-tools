@@ -50,8 +50,29 @@ Vas a preparar un Pull Request de la rama actual de este repositorio. Sigue esto
 
 ### 3.4 Resultado
 
-- Muestra al usuario los hallazgos en dos grupos: «Code-review (<nivel>)» y «Violaciones de reglas del proyecto», antes de generar el PR.
-- Si hay hallazgos importantes (bugs reales o violaciones de reglas, no solo estilo), pregúntale si quiere corregirlos antes de continuar o generar el PR igual dejándolos anotados como pendientes.
+Antes de generar el PR, lista TODOS los hallazgos de 3.2 y 3.3 ordenados por severidad (de Crítica a Baja), cada uno con este formato:
+
+```
+### H<n> [Severidad] <título corto>
+- **Origen**: code-review | regla del proyecto (<archivo.md> §<sección>)
+- **Ubicación**: `archivo:línea`
+- **Cómo se replica**: <pasos, entrada o estado concretos que lo provocan>
+- **Solución propuesta**: <cambio concreto, con fragmento de código si es breve>
+```
+
+- **Severidad**: `Crítica` (rompe funcionalidad, datos o seguridad; bloquea el merge), `Alta` (bug probable o regla importante incumplida), `Media` (riesgo moderado o deuda que conviene corregir ya), `Baja` (estilo, simplificación u observación menor).
+- **Cómo se replica**: sale del código real del diff. Si es una violación de regla o no se puede reproducir en ejecución, indica qué comprobar y dónde (comando o lectura de `archivo:línea`) y aclara «no verificado en ejecución»; no inventes escenarios.
+- **Solución propuesta**: el cambio concreto, no un consejo genérico.
+- Si no hay hallazgos, dilo explícitamente y sigue al paso 4.
+
+### 3.5 Qué corregir antes del PR
+
+Si hubo hallazgos, **antes de generar la descripción** pregunta al usuario cuáles quiere solucionar:
+
+- Usa AskUserQuestion con `multiSelect: true`, una opción por hallazgo (`H<n> [Severidad] título`). Admite 4 opciones por pregunta y 4 preguntas por llamada: reparte los hallazgos por severidad en preguntas de hasta 4 opciones; si hay más de 16, pregunta en rondas. Si a una pregunta le queda una sola opción, añade «Ninguno». No marcar ninguno equivale a continuar sin corregir.
+- Aplica solo los hallazgos elegidos, con el cambio mínimo de su «Solución propuesta» y sin refactors extra. No hagas commit ni push: avisa qué archivos tocaste para que el usuario los revise y los commitee.
+- Si corregiste algo, ejecuta las verificaciones que indiquen las reglas del proyecto (formato, analyze, tests, etc.) y vuelve a leer el diff (paso 2, sumando `git diff` de los cambios sin commitear) antes de generar la descripción.
+- Los hallazgos no elegidos quedan como pendientes.
 
 ## 4. Generar la descripción del PR
 
@@ -81,4 +102,4 @@ Reglas de llenado:
 
 ## 5. Entregar el resultado
 
-Imprime el PR description final dentro de un bloque \`\`\`markdown en el chat, listo para copiar y pegar tal cual en GitHub. No guardes ningún archivo.
+Imprime el PR description final dentro de un bloque \`\`\`markdown en el chat, listo para copiar y pegar tal cual en GitHub. No guardes ningún archivo. Debajo del bloque, lista como pendientes (título y severidad) los hallazgos que el usuario decidió no corregir.

@@ -50,7 +50,30 @@ Vas a revisar los cambios de la rama actual de este repositorio, sin generar la 
 
 ### 3.4 Resultado
 
-- Muestra al usuario los hallazgos de 3.2 y 3.3 agrupados por severidad, indicando el origen de cada uno («code-review» o «regla del proyecto»). No es necesario preguntar si quiere corregirlos ahora (este comando es solo de revisión/listado), solo déjalos anotados.
+Lista TODOS los hallazgos de 3.2 y 3.3 ordenados por severidad (de Crítica a Baja), cada uno con este formato:
+
+```
+### H<n> [Severidad] <título corto>
+- **Origen**: code-review | regla del proyecto (<archivo.md> §<sección>)
+- **Ubicación**: `archivo:línea`
+- **Cómo se replica**: <pasos, entrada o estado concretos que lo provocan>
+- **Solución propuesta**: <cambio concreto, con fragmento de código si es breve>
+```
+
+- **Severidad**: `Crítica` (rompe funcionalidad, datos o seguridad; bloquea el merge), `Alta` (bug probable o regla importante incumplida), `Media` (riesgo moderado o deuda que conviene corregir ya), `Baja` (estilo, simplificación u observación menor).
+- **Cómo se replica**: sale del código real del diff. Si es una violación de regla o no se puede reproducir en ejecución, indica qué comprobar y dónde (comando o lectura de `archivo:línea`) y aclara «no verificado en ejecución»; no inventes escenarios.
+- **Solución propuesta**: el cambio concreto, no un consejo genérico.
+- Si no hay hallazgos, dilo explícitamente y sigue al paso 4.
+
+### 3.5 Comentarios en el PR/MR
+
+Si hubo hallazgos, pregunta al usuario (AskUserQuestion) si quiere agregarlos como comentarios al PR/MR abierto de esta rama. Este comando no corrige código.
+
+- Detecta el PR/MR abierto de la rama actual según el host de `git remote get-url origin`: GitHub → `gh pr view --json number,url,title`; GitLab → `glab mr view`. Si no hay PR/MR abierto o la CLI no está disponible o autenticada, avísalo y sáltate este paso.
+- Opciones: «Sí, todos», «Elegir cuáles» y «No». Con «Elegir cuáles», pregunta con `multiSelect: true`, una opción por hallazgo (`H<n> [Severidad] título`). Admite 4 opciones por pregunta y 4 preguntas por llamada: reparte los hallazgos por severidad en preguntas de hasta 4 opciones; si hay más de 16, pregunta en rondas. Si a una pregunta le queda una sola opción, añade «Ninguno».
+- Publica solo lo elegido y nada sin esa confirmación: los comentarios los ven el autor y el equipo.
+- Un comentario por hallazgo, en español y tono constructivo, con severidad, descripción, cómo se replica y solución propuesta. Si la línea está en el diff, comenta en línea sobre `archivo:línea`: en GitHub, una sola review con `event: COMMENT` vía `gh api repos/<owner>/<repo>/pulls/<n>/reviews` (nunca `APPROVE` ni `REQUEST_CHANGES`); en GitLab, una discusión en línea vía `glab api` con los `diff_refs` de la MR. Si no se puede en línea, usa un comentario general (`gh pr comment` / `glab mr note`).
+- Al terminar, indica cuántos comentarios se publicaron y el enlace al PR/MR.
 
 ## 4. Listar los cambios y su función
 
