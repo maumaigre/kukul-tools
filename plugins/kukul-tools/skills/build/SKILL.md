@@ -82,7 +82,8 @@ En un documento grande, busca el identificador y lee solo su sección y las que 
 
 **Pantallas.** Figma da una idea de cómo se usa lo que vas a construir; la historia y los casos de uso son la fuente de verdad. Busca el enlace de Figma en el ticket, la historia o las reglas del proyecto. Si no hay, sigue sin él; pídelo solo si vas a programar la interfaz.
 
-- Lee solo los marcos de la historia, por su enlace, con el servidor MCP de Figma: primero la captura (`get_screenshot`) y, si no basta, la estructura (`get_metadata`). `get_design_context` devuelve código y solo sirve para programar la interfaz. Las lecturas tienen un límite por asiento: no repitas una ni recorras el archivo entero.
+- Lee solo los marcos de la historia, por su enlace, con el servidor MCP de Figma: primero la captura (`get_screenshot`) y, si no basta, la estructura (`get_metadata`). `get_design_context` devuelve código y solo sirve para programar la interfaz. Las lecturas tienen un límite por asiento (con View, unas pocas al mes): no repitas una ni recorras el archivo entero. Para varias pantallas de una página bastan dos: `get_metadata` de la página, que da la posición de cada marco, y una sola captura de la página con `maxDimension` alto, que recortas en local.
+- Si el proyecto tiene un índice de pantallas, empieza por él y agrégale los marcos que ubiques.
 - Si el servidor no está conectado, usa las capturas que haya; no bloquees el trabajo.
 - Úsalo para entender el flujo y descubrir lo que la historia no menciona: datos, acciones, filtros, orden y estados (vacío, error, cargando).
 - Si choca con la historia o el caso de uso, sigue la fuente de verdad sin preguntar y anota la diferencia en «Pantallas», para avisar a diseño. No es una contradicción de las del paso 3.
