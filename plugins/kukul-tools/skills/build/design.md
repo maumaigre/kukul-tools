@@ -37,6 +37,14 @@ Solo lo que no cubre un escenario: lo demás ya está en su columna «Fuente».
 | --------------------- | --------------------------------------------------------- |
 |                       |                                                           |
 
+## Pantallas
+
+Solo si se usó Figma como referencia. Mandan la historia y el caso de uso.
+
+| Marco (enlace) | Elemento | Campo u operación | Difiere de la fuente de verdad en |
+| -------------- | -------- | ----------------- | --------------------------------- |
+|                |          |                   |                                   |
+
 ## Decisiones
 
 | ID  | Decisión | Por qué, y qué se descartó | Origen                                      |

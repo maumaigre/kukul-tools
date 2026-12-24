@@ -13,8 +13,9 @@ Recibes el diseño, un archivo con el diff y las rutas del repositorio. No busca
 1. **Cada escenario**: ¿el código hace lo que dice «Entonces», con ese estatus, código y texto? ¿Su prueba comprueba todo eso?
 2. **Cada decisión**: ¿el código la cumple? Busca las que se cambiaron al programar y nadie corrigió en el diseño.
 3. **El contrato y los datos**: rutas, campos, errores, tablas, permisos y migraciones, de los dos lados.
-4. **Lo que el código hace y nadie escribió**: un comportamiento visible, un error o un texto que no está en el diseño ni en las fuentes.
-5. **La documentación que el cambio dejó vieja**: guías, notas de despliegue, colecciones de peticiones e inventarios que el proyecto mantiene.
+4. **Las pantallas**, si el diseño trae esa tabla: ¿cada elemento tiene en el código el campo u operación que dice? Figma es solo referencia: una diferencia ya anotada ahí no es un hallazgo.
+5. **Lo que el código hace y nadie escribió**: un comportamiento visible, un error o un texto que no está en el diseño ni en las fuentes.
+6. **La documentación que el cambio dejó vieja**: guías, notas de despliegue, colecciones de peticiones e inventarios que el proyecto mantiene.
 
 Abre el código y las pruebas; no te guíes por los nombres.
 
