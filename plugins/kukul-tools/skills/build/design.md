@@ -8,6 +8,7 @@
 - [ ] Diseño revisado
 - [ ] Paso 1: <nombre> (`<commit>`)
 - [ ] Revisión del código
+- [ ] Diseño y código coinciden
 - [ ] Pendientes en cero
 
 | Pendiente | Cómo se cierra (esta rama, MR aparte, pregunta, automatizar o tercero) | Cerrado en |

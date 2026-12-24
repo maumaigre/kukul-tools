@@ -41,7 +41,7 @@ En sesión: `/plugin marketplace update kukul-tools`.
 /kukul-tools:build <historia, iteración, ticket, ruta o idea> [rama-base]
 ```
 
-Investiga en las fuentes del proyecto, el código y la documentación; pregunta en rondas cortas, con recomendación; escribe un diseño corto, lo revisa una vez con dos agentes sin contexto previo, implementa con pruebas y corre `pr-prep`. No entrega pendientes: lo que queda abierto lo cierra en la misma sesión, con otra ronda de preguntas o en un MR aparte. Publica los MR si el usuario lo autorizó y nunca los integra. Las reglas del proyecto (`CLAUDE.md` y demás) mandan sobre las del comando.
+Investiga en las fuentes del proyecto, el código y la documentación; pregunta en rondas cortas, con recomendación; escribe un diseño corto, implementa con pruebas y corre `pr-prep`. En cambios medianos y grandes, agentes sin contexto previo revisan en tres momentos: cuestionan la idea antes de las preguntas, revisan el diseño (lógica, plan y comprensión) y comparan el diseño con el código terminado. Sigue la idea de [Elephant-Goldfish Model](https://github.com/google/elephant-goldfish-model), sin depender de su plugin. No entrega pendientes: lo que queda abierto lo cierra en la misma sesión, con otra ronda de preguntas o en un MR aparte. Publica los MR si el usuario lo autorizó y nunca los integra. Las reglas del proyecto (`CLAUDE.md` y demás) mandan sobre las del comando.
 
 ### `pr-prep` y `pr-review`
 
@@ -70,6 +70,9 @@ plugins/kukul-tools/
 ├── .claude-plugin/plugin.json
 ├── agents/
 │   ├── design-critic.md
+│   ├── design-reader.md
+│   ├── drift-checker.md
+│   ├── idea-challenger.md
 │   └── plan-checker.md
 ├── commands/
 │   ├── pr-prep.md

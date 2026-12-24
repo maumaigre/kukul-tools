@@ -48,7 +48,7 @@ Todo lo que entra a la conversación se vuelve a pagar en cada paso siguiente.
 - Lee secciones, no archivos enteros, y no releas lo que ya tienes.
 - Manda la salida de pruebas y verificaciones a un archivo temporal; trae solo el resumen y los fallos.
 - Si una búsqueda pide abrir más de unos 10 archivos, encárgala a un agente `Explore` y quédate con su conclusión.
-- No lances más agentes que ese, los dos del paso 5 y los de `pr-prep`.
+- No lances más agentes que ese, el del paso 2, los tres del paso 5, el del paso 7 y los de `pr-prep`.
 
 ## 1. Ubicar el trabajo
 
@@ -57,11 +57,11 @@ Todo lo que entra a la conversación se vuelve a pagar en cada paso siguiente.
 - Revisa `git status`. Si hay cambios sin commitear que no son de este trabajo, no los toques: trabaja en un worktree aparte.
 - Clasifica el tamaño con los límites del proyecto o, si no los hay, con esta tabla:
 
-| Tamaño  | Cuándo                                                                | Diseño                   | Revisión del diseño |
-| ------- | --------------------------------------------------------------------- | ------------------------ | ------------------- |
-| Chico   | Sin migración, sin cambio de permisos y como máximo 2 operaciones     | Decisiones y escenarios  | No                  |
-| Mediano | Una historia                                                          | Completo (paso 4)        | Una pasada (paso 5) |
-| Grande  | Pasa el límite del proyecto o son varias historias independientes     | El de la primera entrega | Una pasada          |
+| Tamaño  | Cuándo                                                                | Diseño                   | Agentes de revisión   |
+| ------- | --------------------------------------------------------------------- | ------------------------ | --------------------- |
+| Chico   | Sin migración, sin cambio de permisos y como máximo 2 operaciones     | Decisiones y escenarios  | No                    |
+| Mediano | Una historia                                                          | Completo (paso 4)        | Pasos 2, 5 y 7        |
+| Grande  | Pasa el límite del proyecto o son varias historias independientes     | El de la primera entrega | Pasos 2, 5 y 7        |
 
 No recortes lo que la historia pide. Si es grande, la división es una de las preguntas del paso 3.
 
@@ -92,6 +92,8 @@ Cada duda termina en una de estas categorías:
 | Supuesto         | Es de negocio, sin fuente, y barata de corregir             | Tomas lo más coherente, lo muestras y lo confirmas (paso 8) |
 | Pregunta         | Es de negocio, sin fuente, y cara de corregir               | La llevas al paso 3                                         |
 | Contradicción    | Dos fuentes, o la fuente y el código, dicen cosas distintas | La llevas al paso 3, con ambas citas                        |
+
+**Cuestionar la idea.** En mediano y grande, cuando ya tengas las fuentes, lanza `kukul-tools:idea-challenger` con las rutas de la historia, las fuentes de negocio y las reglas del proyecto. No le cuentes tu solución. Puede correr mientras sigues investigando, pero espera su respuesta antes del paso 3. Comprueba cada punto: lo cierto entra a la tabla de arriba, se reutiliza o se quita; lo falso se descarta con su motivo.
 
 **Para recomendar**: compara las opciones contra las reglas del proyecto, lo que ya existe, el costo de cambiarla y sus fallos posibles. Busca la razón más fuerte en contra de la que prefieres antes de proponerla. Después elige una. Una recomendación ya dada solo cambia con evidencia nueva, y dices cuál fue.
 
@@ -128,9 +130,16 @@ Mantén la sección «Estado» al día al terminar cada paso: es lo que permite 
 
 ## 5. Una revisión con ojos nuevos
 
-Solo mediano y grande. Lanza en paralelo, en un mismo mensaje, `kukul-tools:design-critic` y `kukul-tools:plan-checker`. Pásales rutas: el diseño, las fuentes de negocio, las reglas del proyecto y el registro de hallazgos. No les cuentes tu razonamiento ni lo que esperas que encuentren.
+Solo mediano y grande. Lanza en paralelo, en un mismo mensaje:
 
-Comprueba cada hallazgo en la fuente y resuélvelo tú:
+- `kukul-tools:design-critic` y `kukul-tools:plan-checker`, con las rutas del diseño, las fuentes de negocio, las reglas del proyecto y el registro de hallazgos.
+- `kukul-tools:design-reader`, solo con la ruta del diseño y la del repositorio.
+
+No les cuentes tu razonamiento ni lo que esperas que encuentren.
+
+Compara la explicación de `design-reader` con la historia y con las respuestas del usuario, frase por frase. Donde no coincidan, el diseño dice otra cosa que la que se pidió, o no la dice: corrígelo aunque el agente no lo haya marcado como hallazgo.
+
+Comprueba cada hallazgo de los tres en la fuente y resuélvelo tú:
 
 - **Cierto**: corrige el diseño. Prefiere quitar a agregar.
 - **Falso o fuera de alcance**: descártalo, con su motivo en una línea.
@@ -155,6 +164,12 @@ Invoca `kukul-tools:pr-prep` sobre el diff completo, con la rama base y el nivel
 - Corrige sin preguntar los hallazgos confirmados cuya solución no cambie el comportamiento acordado, con su prueba de regresión.
 - Pregunta, en una sola llamada y con recomendación, por los que cambian comportamiento o contrato y por los `Crítica` o `Alta` que propongas no corregir.
 - Anota todos donde el proyecto lo pida, también los descartados.
+
+**El diseño contra el código.** En mediano y grande, cuando `pr-prep` esté corregido, lanza `kukul-tools:drift-checker` con la ruta del diseño, la de las fuentes de negocio y un archivo temporal con el diff completo. Por cada diferencia confirmada:
+
+- El código está mal: corrígelo, con su prueba.
+- El documento quedó viejo: corrígelo.
+- Las fuentes no dicen cuál es correcto: pregúntalo en la ronda del paso 8.
 
 Vuelve a correr las verificaciones completas después de corregir.
 

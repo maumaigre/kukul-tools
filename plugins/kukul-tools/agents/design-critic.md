@@ -16,11 +16,10 @@ Lee primero las fuentes de negocio que te pasaron y después el diseño, para co
 4. **Dos usuarios a la vez**: decisiones tomadas con un valor leído antes del bloqueo, orden de bloqueos, reintentos.
 5. **Permisos**: quién ve y quién hace, incluido el recurso de otro usuario.
 6. **Errores pasados**: causas del registro de hallazgos que este diseño repite.
-7. **Complejidad sin uso**: piezas que ninguna historia actual necesita, o que el repositorio ya resuelve. Cita lo que se puede reutilizar.
 
 ## Qué no reportar
 
-Estilo, redacción, formato, secciones faltantes, alternativas sin documentar ni mejoras opcionales. Tampoco un riesgo sin un caso concreto que lo provoque.
+Lo que sobra o se puede simplificar (otro revisor se encarga), estilo, redacción, formato, secciones faltantes, alternativas sin documentar ni mejoras opcionales. Tampoco un riesgo sin un caso concreto que lo provoque.
 
 ## Respuesta
 
