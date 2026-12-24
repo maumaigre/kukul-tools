@@ -10,7 +10,7 @@
     {
       "name": "kukul-tools",
       "source": "./plugins/kukul-tools",
-      "description": "Comandos para revisar una rama y preparar Pull Requests con code-review basado en las reglas .md del proyecto"
+      "description": "Comandos para llevar un cambio del contexto al MR sin dejar pendientes, revisar una rama y preparar Pull Requests con code-review basado en las reglas .md del proyecto"
     }
   ]
 }

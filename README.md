@@ -6,7 +6,7 @@ Marketplace de plugins de Claude Code del equipo Kukul.
 
 | Plugin | Qué incluye |
 |---|---|
-| `kukul-tools` | Comandos `/kukul-tools:pr-prep` y `/kukul-tools:pr-review` |
+| `kukul-tools` | `/kukul-tools:build`, `/kukul-tools:pr-prep` y `/kukul-tools:pr-review` |
 
 ## Instalación
 
@@ -35,6 +35,16 @@ En sesión: `/plugin marketplace update kukul-tools`.
 
 ## Comandos
 
+### `build`: del contexto al MR, sin pendientes
+
+```
+/kukul-tools:build <historia, iteración, ticket, ruta o idea> [rama-base]
+```
+
+Investiga en las fuentes del proyecto, el código y la documentación; pregunta en rondas cortas, con recomendación; escribe un diseño corto, lo revisa una vez con dos agentes sin contexto previo, implementa con pruebas y corre `pr-prep`. No entrega pendientes: lo que queda abierto lo cierra en la misma sesión, con otra ronda de preguntas o en un MR aparte. Publica los MR si el usuario lo autorizó y nunca los integra. Las reglas del proyecto (`CLAUDE.md` y demás) mandan sobre las del comando.
+
+### `pr-prep` y `pr-review`
+
 Ambos comparan la rama actual contra una rama base y hacen un code-review que, además de buscar bugs, comprueba el diff contra las reglas escritas del proyecto (`CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md`, `.claude/rules/*.md` y los `.md` que estos citen).
 
 ```
@@ -58,9 +68,15 @@ El nivel `ultra` (revisión multiagente en la nube) no se puede lanzar desde est
 .claude-plugin/marketplace.json
 plugins/kukul-tools/
 ├── .claude-plugin/plugin.json
-└── commands/
-    ├── pr-prep.md
-    └── pr-review.md
+├── agents/
+│   ├── design-critic.md
+│   └── plan-checker.md
+├── commands/
+│   ├── pr-prep.md
+│   └── pr-review.md
+└── skills/build/
+    ├── SKILL.md
+    └── design.md
 ```
 
 Este repositorio es público: no subas secretos, rutas locales ni datos internos de proyectos.

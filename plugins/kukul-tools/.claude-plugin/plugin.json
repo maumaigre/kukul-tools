@@ -1,7 +1,7 @@
 {
   "name": "kukul-tools",
-  "description": "Comandos para revisar una rama y preparar Pull Requests con code-review basado en las reglas .md del proyecto",
-  "version": "1.1.0",
+  "description": "Comandos para llevar un cambio del contexto al MR sin dejar pendientes, revisar una rama y preparar Pull Requests con code-review basado en las reglas .md del proyecto",
+  "version": "1.2.0",
   "author": {
     "name": "Kukul"
   }
